@@ -1,0 +1,122 @@
+<!-- pom-central.xml -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.github.ruxbit</groupId>
+    <artifactId>jna</artifactId>
+    <version>0.0.1</version>
+    <packaging>pom</packaging>
+
+    <name>JNA (Android AAR)</name>
+    <description>Fork of Java Native Access packaged as Android AAR</description>
+    <url>https://github.com/ruxbit/jna</url>
+
+    <licenses>
+        <license>
+            <name>LGPL-2.1 or Apache-2.0</name>
+            <url>https://github.com/java-native-access/jna</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <scm>
+        <url>https://github.com/ruxbit/jna</url>
+        <connection>scm:git:https://github.com/ruxbit/jna.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/ruxbit/jna.git</developerConnection>
+    </scm>
+    <developers>
+        <developer>
+            <id>ruxbit</id>
+            <name>ruxbit</name>
+        </developer>
+    </developers>
+
+    <build>
+        <plugins>
+            <!-- 1) Центральный плагин (новый способ публикации) -->
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>0.8.0</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <publishingServerId>central</publishingServerId>
+                    <autoPublish>true</autoPublish>
+                    <waitUntil>published</waitUntil>
+                </configuration>
+            </plugin>
+
+            <!-- 2) Прицепить Готовые артефакты из dist/ к этому модулю -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.6.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-aar-sources-javadoc</id>
+                        <phase>package</phase>
+                        <goals><goal>attach-artifact</goal></goals>
+                        <configuration>
+                            <artifacts>
+                                <!-- ваш AAR как основной артефакт (без classifier) -->
+                                <artifact>
+                                    <file>${project.basedir}/dist/jna.aar</file>
+                                    <type>aar</type>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/dist/jna-${project.version}-sources.jar</file>
+                                    <type>jar</type>
+                                    <classifier>sources</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/dist/jna-${project.version}-javadoc.jar</file>
+                                    <type>jar</type>
+                                    <classifier>javadoc</classifier>
+                                </artifact>
+                            </artifacts>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.simplify4u.plugins</groupId>
+                <artifactId>sign-maven-plugin</artifactId>
+                <version>1.1.0</version>
+                <executions>
+                    <execution>
+                        <phase>verify</phase>
+                        <goals><goal>sign</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- 3) GPG-подпись всех прикреплённых артефактов -->
+<!--            <plugin>-->
+<!--                <groupId>org.apache.maven.plugins</groupId>-->
+<!--                <artifactId>maven-gpg-plugin</artifactId>-->
+<!--                <version>3.2.7</version>-->
+<!--                <executions>-->
+<!--                    <execution>-->
+<!--                        <id>sign</id>-->
+<!--                        <phase>verify</phase>-->
+<!--                        <goals><goal>sign</goal></goals>-->
+<!--                    </execution>-->
+<!--                </executions>-->
+<!--                <configuration>-->
+<!--                    <executable>"C:\Program Files (x86)\GnuPG\bin\gpg.exe"</executable>-->
+<!--                    <keyname>1D550D23E9C54B81E05090335588F0656AF821A8</keyname>-->
+<!--                    <useAgent>false</useAgent>-->
+
+<!--                    <gpgArguments>-->
+<!--                        <arg>&#45;&#45;pinentry-mode</arg><arg>loopback</arg>-->
+<!--                        <arg>&#45;&#45;batch</arg>-->
+<!--                    </gpgArguments>-->
+
+<!--                    <passphraseServerId>gpg.passphrase</passphraseServerId>-->
+<!--                </configuration>-->
+<!--            </plugin>-->
+        </plugins>
+    </build>
+</project>

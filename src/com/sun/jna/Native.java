@@ -998,14 +998,10 @@ public final class Native implements Version {
         }
         String jnaNosys = System.getProperty("jna.nosys", "true");
         if ((!Boolean.parseBoolean(jnaNosys)) || Platform.isAndroid()) {
-            try {
-                LOG.log(DEBUG_JNA_LOAD_LEVEL, "Trying (via loadLibrary) {0}", libName);
-                System.loadLibrary(libName);
-                LOG.log(DEBUG_JNA_LOAD_LEVEL, "Found jnidispatch on system path");
-                return;
-            }
-            catch(UnsatisfiedLinkError e) {
-            }
+            LOG.log(DEBUG_JNA_LOAD_LEVEL, "Trying (via loadLibrary) {0}", libName);
+            System.loadLibrary(libName);
+            LOG.log(DEBUG_JNA_LOAD_LEVEL, "Found jnidispatch on system path");
+            return;
         }
         if (!Boolean.getBoolean("jna.noclasspath")) {
             loadNativeDispatchLibraryFromClasspath();

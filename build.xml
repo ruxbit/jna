@@ -63,7 +63,7 @@
 
   <!-- Maven -->
   <!-- define Maven coordinates -->
-  <property name="groupId" value="net.java.dev.jna" />
+  <property name="groupId" value="io.github.ruxbit" />
   <property name="artifactId" value="jna" />
 
   <property name="maven-javadoc-jar" value="${dist}/${artifactId}-${jna.version}-javadoc.jar" />
@@ -101,6 +101,16 @@
   <target name="compile-single" depends="compile"/>
 
   <!-- Prepare additional ant task -->
+
+  <target name="publish-central" depends="dist" description="Publish to Maven Central via Central Portal">
+    <exec executable="cmd" failonerror="true">
+      <arg value="/c"/>
+      <arg value="mvn"/>
+      <arg value="-B"/>
+      <arg value="-f"/><arg value="pom-central.xml"/>
+      <arg value="deploy"/>
+    </exec>
+  </target>
 
   <target name="-prepare-anttools">
       <subant antfile="build-ant-tools.xml" buildpath="${basedir}"></subant>
